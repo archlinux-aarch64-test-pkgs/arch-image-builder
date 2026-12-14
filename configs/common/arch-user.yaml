@@ -7,6 +7,7 @@ sysconf:
       groups:
       - wheel
       - kmem
+      - video
     root:
       name: root
       uid: 0
