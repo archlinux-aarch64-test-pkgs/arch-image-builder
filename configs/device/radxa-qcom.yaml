@@ -78,7 +78,6 @@ mkinitcpio:
   - qcom_spmi_temp_alarm
   - qcom_tsens
   - qcom_wdt
-  - qcrypto
   - reset_qcom_aoss
   - reset_qcom_pdc
   - sdhci_msm
