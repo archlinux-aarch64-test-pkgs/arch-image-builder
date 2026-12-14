@@ -16,7 +16,17 @@ class FatCreator(FileSystemCreator):
 		cmds.append(f"-F{bits}")
 		if "fsname" in self.config: cmds.extend(["-n", self.config["fsname"]])
 		if "fsvolid" in self.config: cmds.extend(["-i", self.config["fsvolid"]])
-		cmds.extend(["-S", str(self.builder.builder.sector)])
+		sector = self.builder.builder.sector
+		cmds.extend(["-S", str(sector)])
+		# mkfs.fat only sees a loop device and cannot tell where the partition
+		# starts on the disk, so it would record zero hidden sectors.
+		offset, image = 0, self.builder.builder
+		while image is not None:
+			offset += image.offset
+			image = image.parent
+		hidden = offset // sector
+		if 0 < hidden <= 0xFFFFFFFF and offset % sector == 0:
+			cmds.extend(["-h", str(hidden)])
 		cmds.append(self.device)
 		ret = self.ctx.run_external(cmds)
 		if ret != 0: raise OSError("mkfs.fat failed")
