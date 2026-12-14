@@ -19,14 +19,9 @@ locale:
   - "ja_JP.UTF-8 UTF-8"
   default: en_US.UTF-8
 
-filesystem:
-  files:
-  # Windows NTP Server
-  - path: /etc/systemd/timesyncd.conf.d/windows-ntp.conf
-    stage: pre-user
-    content: |
-      [Time]
-      NTP=time.windows.com
+systemd:
+  enable:
+  - systemd-timesyncd
 
 pacman:
   install:
