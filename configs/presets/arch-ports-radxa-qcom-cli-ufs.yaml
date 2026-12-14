@@ -5,3 +5,5 @@ package:
   - locale/multi-base
   - common/disk-4gb
   - common/ufs
+  # Keep last: common/ufs also sets an ESP size
+  - common/esp-512mb
