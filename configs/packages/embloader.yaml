@@ -3,6 +3,13 @@ pacman:
   - embloader
 
 embloader:
+  # Only print warnings and errors on the console at boot
+  log:
+    print-config: false
+    defaults: false
+    backends:
+    - backend: stdio
+      min-level: warning
   menu:
     sdboot:
       enabled: false
