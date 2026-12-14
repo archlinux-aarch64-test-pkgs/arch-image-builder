@@ -306,9 +306,14 @@ class DiskLayoutGPT(DiskLayout):
 		entries_sectors = le // self.sector
 		if entries_sectors != self.entries_sectors:
 			raise ValueError("entries sectors mismatch")
-		usable = self.get_usable_area()
-		new_gpt.first_usable_lba = usable.start
-		new_gpt.last_usable_lba = usable.end
+		# The usable range starts right after the main entries and ends right
+		# before the backup entries, whatever the partition alignment is.
+		# Windows derives the entries LBA from the first usable LBA when it
+		# rewrites the header (it does so to move the backup table to the end
+		# of a disk larger than the image), so leaving a gap here makes it
+		# point the header at empty sectors.
+		new_gpt.first_usable_lba = self.main_entries_lba + entries_sectors
+		new_gpt.last_usable_lba = self.backup_entries_lba - 1
 		if backup:
 			new_gpt.part_entry_lba = self.backup_entries_lba
 			new_gpt.current_lba = self.total_lba - 1
