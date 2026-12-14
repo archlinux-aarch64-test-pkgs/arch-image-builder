@@ -19,9 +19,11 @@ embloader:
   devices:
   - name: Radxa Dragon Q6A
     match:
+    # Matches both "Radxa Computer Co., Ltd." and
+    # "Radxa Computer (Shenzhen) Co., Ltd."
     - field: smbios.system0.manufacturer
-      oper: equals
-      value: Radxa Computer Co., Ltd.
+      oper: contains
+      value: Radxa Computer
     - field: smbios.system0.product_name
       oper: equals
       value: Radxa Dragon Q6A
@@ -29,9 +31,11 @@ embloader:
     - radxa-dragon-q6a
   - name: Radxa Dragon Q8B
     match:
+    # Matches both "Radxa Computer Co., Ltd." and
+    # "Radxa Computer (Shenzhen) Co., Ltd."
     - field: smbios.system0.manufacturer
-      oper: equals
-      value: Radxa Computer Co., Ltd.
+      oper: contains
+      value: Radxa Computer
     - field: smbios.system0.product_name
       oper: equals
       value: Radxa Dragon Q8B
