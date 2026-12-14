@@ -1,0 +1,7 @@
+package:
+  file: ArchLinux-Ports-Radxa-Qualcomm-CLI-${version}.7z
+  configs:
+  - target/radxa-qcom
+  - locale/multi-base
+  - common/disk-4gb
+  - common/ufs

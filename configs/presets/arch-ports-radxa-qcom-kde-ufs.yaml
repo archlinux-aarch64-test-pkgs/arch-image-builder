@@ -3,6 +3,7 @@ package:
   configs:
   - target/radxa-qcom
   - desktop/plasma
+  - desktop/radxa-qcom-apps
   - locale/multi
   - common/disk-8gb
   - common/ufs
