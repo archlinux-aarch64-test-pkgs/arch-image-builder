@@ -5,7 +5,7 @@ package:
   - desktop/plasma
   - desktop/radxa-qcom-apps
   - locale/multi
-  - common/disk-8gb
+  - common/disk-10gb
   - common/ufs
   # Keep last: common/ufs also sets an ESP size
   - common/esp-512mb
