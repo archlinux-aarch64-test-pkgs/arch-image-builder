@@ -3,3 +3,7 @@ pacman:
   install:
   - haruna
   - chromium
+  # The plasma group pulls in ~300MiB of optional wallpapers. The default
+  # wallpaper (Next) is part of breeze and stays.
+  uninstall:
+  - plasma-workspace-wallpapers

@@ -1,5 +1,5 @@
 package:
-  file: ArchLinux-Ports-Radxa-Qualcomm-KDE-${version}.7z
+  file: ArchLinux-Ports-Radxa-Qualcomm-KDE-UFS-${version}.img.xz
   configs:
   - target/radxa-qcom
   - desktop/plasma
@@ -7,5 +7,6 @@ package:
   - locale/multi
   - common/disk-10gb
   - common/ufs
+  - common/trim-locale-doc
   # Keep last: common/ufs also sets an ESP size
   - common/esp-512mb

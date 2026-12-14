@@ -185,6 +185,10 @@ class Pacman:
 		lines.append("ParallelDownloads = 16\n")
 		lines.append(f"SigLevel = {siglevel}\n")
 		lines.append("LocalFileSigLevel = Optional\n")
+		# Build time only: the rootfs gets its own pacman.conf without these,
+		# so the skipped files come back when packages are upgraded later.
+		for pattern in self.config.get("noextract", []):
+			lines.append(f"NoExtract = {pattern}\n")
 		self.append_repos(lines)
 
 	def init_keyring(self):
