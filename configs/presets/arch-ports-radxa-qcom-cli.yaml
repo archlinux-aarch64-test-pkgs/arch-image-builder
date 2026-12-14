@@ -3,6 +3,6 @@ package:
   configs:
   - target/radxa-qcom
   - locale/multi-base
-  - common/disk-4gb
+  - common/disk-6gb
   # Keep last: common/ufs also sets an ESP size
   - common/esp-512mb

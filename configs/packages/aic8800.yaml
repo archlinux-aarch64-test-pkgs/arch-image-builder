@@ -1,0 +1,5 @@
+# Aicsemi AIC8800 USB Wi-Fi and Bluetooth (out-of-tree driver built by DKMS)
+pacman:
+  install:
+  - aic8800-firmware
+  - aic8800-usb-dkms

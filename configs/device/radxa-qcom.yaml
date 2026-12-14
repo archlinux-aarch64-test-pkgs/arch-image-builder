@@ -112,6 +112,9 @@ sysconf:
 # FastRPC support
 - packages/fastrpc
 
+# AIC8800 USB Wi-Fi and Bluetooth
+- packages/aic8800
+
 # Root without password
 - common/wheel-nopasswd
 
