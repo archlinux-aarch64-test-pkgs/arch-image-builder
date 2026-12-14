@@ -20,8 +20,6 @@ pacman:
 
   - libva-utils
   - qcom-va-driver
-  - haruna
-  - chromium
 
   # GPU drivers
   - vulkan-freedreno

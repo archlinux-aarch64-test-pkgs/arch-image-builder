@@ -1,0 +1,5 @@
+# Desktop applications for Radxa Qualcomm desktop images
+pacman:
+  install:
+  - haruna
+  - chromium
