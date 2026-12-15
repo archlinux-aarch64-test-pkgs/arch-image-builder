@@ -1,8 +1,9 @@
 package:
-  file: ArchLinux-Ports-Radxa-Qualcomm-CLI-${version}.7z
+  file: ArchLinux-Ports-Radxa-Qualcomm-CLI-${version}.img.xz
   configs:
   - target/radxa-qcom
   - locale/multi-base
   - common/disk-6gb
+  - common/trim-locale-doc
   # Keep last: common/ufs also sets an ESP size
   - common/esp-512mb

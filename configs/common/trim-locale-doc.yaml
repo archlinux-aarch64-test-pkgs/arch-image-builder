@@ -1,0 +1,11 @@
+# Keep only English and Simplified Chinese translations and skip package
+# documentation, to make the image smaller. This applies while the image is
+# built only: the installed system has no such rule, so the files come back
+# as packages are upgraded or reinstalled.
+pacman:
+  noextract:
+  - usr/share/locale/*
+  - "!usr/share/locale/locale.alias"
+  - "!usr/share/locale/en*"
+  - "!usr/share/locale/zh_CN*"
+  - usr/share/doc/*

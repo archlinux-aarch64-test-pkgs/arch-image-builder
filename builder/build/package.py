@@ -1,4 +1,5 @@
 import os
+import shutil
 import logging
 from builder.lib.context import ArchBuilderContext
 from builder.lib.config import ArchBuilderConfigError
@@ -11,6 +12,30 @@ def package_7zip(ctx: ArchBuilderContext, out: str):
 		log.debug(f"removing {out}")
 		os.unlink(out)
 	return ctx.run_external(args, cwd=ctx.get_output())
+
+
+def package_xz(ctx: ArchBuilderContext, out: str):
+	"""
+	Compress the single disk image in the output folder, so that the
+	result can be written directly by tools that read .img.xz
+	"""
+	folder = ctx.get_output()
+	images = [
+		name for name in sorted(os.listdir(folder))
+		if os.path.isfile(os.path.join(folder, name)) and not name.endswith(".xz")
+	]
+	if len(images) != 1: raise ArchBuilderConfigError(
+		f"xz package needs exactly one image in output, found {len(images)}"
+	)
+	src = os.path.join(folder, images[0])
+	tmp = f"{src}.xz"
+	for path in [tmp, out]:
+		if os.path.exists(path) and os.path.isfile(path):
+			log.debug(f"removing {path}")
+			os.unlink(path)
+	ret = ctx.run_external(["xz", "-9", "-T0", "--keep", src])
+	if ret == 0: shutil.move(tmp, out)
+	return ret
 
 
 def package_iso(ctx: ArchBuilderContext, out: str):
@@ -35,6 +60,7 @@ def package_iso(ctx: ArchBuilderContext, out: str):
 
 package_formats = [
 	(".7z",    package_7zip),
+	(".xz",    package_xz),
 	(".iso",   package_iso),
 ]
 
